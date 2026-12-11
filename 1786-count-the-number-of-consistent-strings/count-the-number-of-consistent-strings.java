@@ -12,6 +12,7 @@ class Solution {
             for(char c : s.toCharArray()){
                 if(freq[c - 'a'] == 0){
                     flag = true;
+                    break;
                 }
             }
             if(!flag){
