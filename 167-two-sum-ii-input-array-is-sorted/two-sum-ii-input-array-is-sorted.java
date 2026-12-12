@@ -7,9 +7,7 @@ class Solution {
         while(le < r){
             csum = numbers[le] + numbers[r];
             if(csum == target){
-                ans[0] = le + 1;
-                ans[1] = r + 1;
-                break;
+                return new int[]{le + 1, r + 1};
             }
             else if(csum < target){
                 le++;
