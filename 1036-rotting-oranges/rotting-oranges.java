@@ -27,9 +27,11 @@ class Solution {
             int size = queue.size();
             for(int i = 0; i < size; i++){
                 int[] curr = queue.poll();
+                int row = curr[0];
+                int col = curr[1];
                 for(int j = 0; j < 4; j++){
-                    int nr = curr[0] + dr[j];
-                    int nc = curr[1] + dc[j];
+                    int nr = row + dr[j];
+                    int nc = col + dc[j];
                     if(nr >= 0 && nr < n && nc >= 0 && nc < m && grid[nr][nc] == 1 && vis[nr][nc] == 0){
                         vis[nr][nc] = 1;
                         freshOrange--;
