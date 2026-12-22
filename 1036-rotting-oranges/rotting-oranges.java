@@ -1,14 +1,14 @@
 class Solution {
     public int orangesRotting(int[][] grid) {
-        Queue<int[]> queue = new LinkedList<>();
         int n = grid.length;
         int m = grid[0].length;
-        int freshOrange = 0;
+        Queue<int[]> queue = new LinkedList<>();
         int[][] vis = new int[n][m];
+        int freshOrange = 0;
         for(int i = 0; i < n; i++){
             for(int j = 0; j < m; j++){
                 if(grid[i][j] == 2){
-                    queue.offer(new int[] {i,j});
+                    queue.offer(new int[] {i, j});
                     vis[i][j] = 1;
                 }
                 else if(grid[i][j] == 1){
@@ -19,9 +19,9 @@ class Solution {
         if(freshOrange == 0){
             return 0;
         }
+        int[] dr = {-1,0,1,0};
+        int[] dc = {0,1,0,-1};
         int ans = 0;
-        int[] dr = {-1, 0, 1 ,0};
-        int[] dc = {0, 1, 0 , -1};
         while(!queue.isEmpty()){
             ans++;
             int size = queue.size();
@@ -38,6 +38,6 @@ class Solution {
                 }
             }
         }
-        return freshOrange == 0 ?  ans - 1 : -1;
+        return freshOrange == 0 ? ans - 1 : -1;
     }
 }
