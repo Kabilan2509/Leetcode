@@ -38,7 +38,6 @@ class Solution {
                 }
             }
         }
-        System.out.println(ans);
         return freshOrange == 0 ?  ans - 1 : -1;
     }
 }
