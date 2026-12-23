@@ -1,5 +1,5 @@
 class Solution {
-    private int[] spa(int n, List<List<int[]>> adj, int src){
+    private int[] spa(int n, List<List<int[]>> adj, int src, int distanceThreshold){
         int[] ans = new int[n];
         Arrays.fill(ans,(int) 1e8);
         ans[src] = 0;
@@ -9,6 +9,7 @@ class Solution {
             int[] curr = pq.poll();
             int node = curr[0];
             int dist = curr[1];
+            if(dist > distanceThreshold) break;
             if(dist > ans[node]) continue;
             for(int[] edge : adj.get(node)){
                 int nn = edge[0];
@@ -33,7 +34,7 @@ class Solution {
         int count = Integer.MAX_VALUE;
         int ans = 0;
         for(int i = 0; i < n; i++){
-            int[] temp = spa(n,adj,i);
+            int[] temp = spa(n,adj,i, distanceThreshold);
             int c = 0;
             for(int a : temp){
                 if(a <= distanceThreshold) c++;
