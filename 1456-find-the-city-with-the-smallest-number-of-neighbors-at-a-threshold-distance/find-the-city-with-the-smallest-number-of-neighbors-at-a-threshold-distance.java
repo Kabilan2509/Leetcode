@@ -1,32 +1,39 @@
 class Solution {
-    private int[] spa(int n, int[][]edges, int src){
+    private int[] spa(int n, List<List<int[]>> adj, int src){
         int[] ans = new int[n];
         Arrays.fill(ans,(int) 1e8);
         ans[src] = 0;
-        for(int i = 0; i < n - 1; i++){
-            boolean updated = false;
-            for(int[] edge : edges){
-                int u = edge[0];
-                int v = edge[1];
-                int wt = edge[2];
-                if(ans[u] != (int) 1e8 && ans[u] + wt < ans[v]){
-                    ans[v] = ans[u] + wt;
-                    updated = true;
-                }
-                if(ans[v] != (int) 1e8 && ans[v] + wt < ans[u]){
-                    ans[u] = ans[v] + wt;
-                    updated = true;
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a,b) -> Integer.compare(a[1],b[1]));
+        pq.offer(new int[]{src,0});
+        while(!pq.isEmpty()){
+            int[] curr = pq.poll();
+            int node = curr[0];
+            int dist = curr[1];
+            if(dist > ans[node]) continue;
+            for(int[] edge : adj.get(node)){
+                int nn = edge[0];
+                int nd = edge[1];
+                if(dist + nd < ans[nn]){
+                    ans[nn] = dist + nd;
+                    pq.offer(new int[]{nn, dist + nd});
                 }
             }
-            if(!updated) break;
         }
         return ans;
     }
     public int findTheCity(int n, int[][] edges, int distanceThreshold) {
+        List<List<int[]>> adj = new ArrayList<>();
+        for(int i = 0; i < n; i++){
+            adj.add(new ArrayList<>());
+        }
+        for(int[] edge : edges){
+            adj.get(edge[0]).add(new int[] {edge[1],edge[2]});
+            adj.get(edge[1]).add(new int[] {edge[0],edge[2]});
+        }
         int count = Integer.MAX_VALUE;
         int ans = 0;
         for(int i = 0; i < n; i++){
-            int[] temp = spa(n,edges,i);
+            int[] temp = spa(n,adj,i);
             int c = 0;
             for(int a : temp){
                 if(a <= distanceThreshold) c++;
