@@ -33,6 +33,6 @@ class Solution {
                 count++;
             }
         }
-        return count - 1 <= connections.length ? count - 1 : -1;
+        return count - 1;
     }
 }
